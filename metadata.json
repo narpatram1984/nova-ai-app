@@ -1,0 +1,6 @@
+{
+  "name": "NOVA AI",
+  "description": "Next-generation AI assistant with real-time chat, image generation and editing, voice AI, document analysis, web search, cloud sync, and an authorized owner admin panel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

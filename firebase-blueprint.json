@@ -1,0 +1,279 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated NOVA AI user profile, role tier, and cumulative usage counters.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "plan": { "type": "string", "enum": ["free", "premium"] },
+        "status": { "type": "string", "enum": ["active", "suspended"] },
+        "chatCount": { "type": "integer" },
+        "imageCount": { "type": "integer" },
+        "searchCount": { "type": "integer" },
+        "docCount": { "type": "integer" },
+        "projectCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "email", "plan", "status", "chatCount", "imageCount", "searchCount", "docCount", "createdAt", "updatedAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "AI chat conversation header owned by a user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "folder": { "type": "string", "enum": ["general", "study", "code", "creative", "search"] },
+        "language": { "type": "string", "enum": ["auto", "en", "hi", "hinglish"] },
+        "pinned": { "type": "boolean" },
+        "messageCount": { "type": "integer" },
+        "lastMessagePreview": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "folder", "language", "pinned", "messageCount", "lastMessagePreview", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Individual message inside a user's conversation.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "role": { "type": "string", "enum": ["user", "model"] },
+        "content": { "type": "string" },
+        "modelUsed": { "type": "string" },
+        "sourceTitles": { "type": "array" },
+        "sourceUrls": { "type": "array" },
+        "attachmentName": { "type": "string" },
+        "attachmentMime": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "role", "content", "modelUsed", "createdAt"]
+    },
+    "GeneratedImageRecord": {
+      "title": "GeneratedImageRecord",
+      "description": "Metadata for an AI-generated or AI-edited image stored locally on device.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "prompt": { "type": "string" },
+        "style": { "type": "string" },
+        "aspectRatio": { "type": "string" },
+        "mode": { "type": "string", "enum": ["generate", "edit"] },
+        "modelUsed": { "type": "string" },
+        "localPath": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "prompt", "style", "aspectRatio", "mode", "modelUsed", "localPath", "createdAt"]
+    },
+    "UploadedDocumentRecord": {
+      "title": "UploadedDocumentRecord",
+      "description": "Metadata and AI analysis summary for an uploaded PDF, DOCX, or TXT document.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "fileName": { "type": "string" },
+        "mimeType": { "type": "string" },
+        "sizeBytes": { "type": "integer" },
+        "summary": { "type": "string" },
+        "keyPoints": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "fileName", "mimeType", "sizeBytes", "summary", "keyPoints", "createdAt", "updatedAt"]
+    },
+    "BuilderProject": {
+      "title": "BuilderProject",
+      "description": "AI-generated application project owned by a user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "projectType": { "type": "string" },
+        "architectureSummary": { "type": "string" },
+        "deployInstructions": { "type": "string" },
+        "databaseSchema": { "type": "string" },
+        "previewHtml": { "type": "string" },
+        "modelUsed": { "type": "string" },
+        "fileCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "description", "projectType", "architectureSummary", "deployInstructions", "modelUsed", "fileCount", "createdAt", "updatedAt"]
+    },
+    "BuilderFile": {
+      "title": "BuilderFile",
+      "description": "Individual generated source file inside a BuilderProject.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "path": { "type": "string" },
+        "language": { "type": "string" },
+        "content": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "path", "language", "content", "createdAt", "updatedAt"]
+    },
+    "UserSettings": {
+      "title": "UserSettings",
+      "description": "Per-user UI theme, language, and voice preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "themeMode": { "type": "string", "enum": ["system", "light", "dark"] },
+        "language": { "type": "string", "enum": ["auto", "en", "hi", "hinglish"] },
+        "voiceAutoRead": { "type": "boolean" },
+        "speechRate": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "themeMode", "language", "voiceAutoRead", "speechRate", "createdAt", "updatedAt"]
+    },
+    "Subscription": {
+      "title": "Subscription",
+      "description": "User subscription tier and daily usage quota limits.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "plan": { "type": "string", "enum": ["free", "premium"] },
+        "status": { "type": "string", "enum": ["active", "paused"] },
+        "dailyChatLimit": { "type": "integer" },
+        "dailyImageLimit": { "type": "integer" },
+        "dailySearchLimit": { "type": "integer" },
+        "dailyDocLimit": { "type": "integer" },
+        "billingConfigured": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "plan", "status", "dailyChatLimit", "dailyImageLimit", "dailySearchLimit", "dailyDocLimit", "billingConfigured", "createdAt", "updatedAt"]
+    },
+    "UsageRecord": {
+      "title": "UsageRecord",
+      "description": "Daily usage tracking record per user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "dateKey": { "type": "string" },
+        "chatRequests": { "type": "integer" },
+        "imageRequests": { "type": "integer" },
+        "searchRequests": { "type": "integer" },
+        "docRequests": { "type": "integer" },
+        "builderRequests": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "dateKey", "chatRequests", "imageRequests", "searchRequests", "docRequests", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Authorized owner admin registry entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["owner", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "email", "role", "createdAt"]
+    },
+    "AppConfig": {
+      "title": "AppConfig",
+      "description": "Owner-controlled global AI model, quota, builder, and service configuration (no API keys stored).",
+      "type": "object",
+      "properties": {
+        "activeChatModel": { "type": "string" },
+        "fallbackChatModel": { "type": "string" },
+        "activeImageModel": { "type": "string" },
+        "activeBuilderModel": { "type": "string" },
+        "builderEnabled": { "type": "boolean" },
+        "videoProviderStatus": { "type": "string" },
+        "searchProviderStatus": { "type": "string" },
+        "maxFreeChatsPerDay": { "type": "integer" },
+        "maxFreeImagesPerDay": { "type": "integer" },
+        "maxFreeSearchesPerDay": { "type": "integer" },
+        "maxFreeDocsPerDay": { "type": "integer" },
+        "premiumChatsPerDay": { "type": "integer" },
+        "premiumImagesPerDay": { "type": "integer" },
+        "maintenanceMode": { "type": "boolean" },
+        "announcementBanner": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["activeChatModel", "fallbackChatModel", "activeImageModel", "videoProviderStatus", "searchProviderStatus", "maxFreeChatsPerDay", "maxFreeImagesPerDay", "maxFreeSearchesPerDay", "maxFreeDocsPerDay", "premiumChatsPerDay", "premiumImagesPerDay", "maintenanceMode", "announcementBanner", "createdAt", "updatedAt"]
+    },
+    "ErrorLog": {
+      "title": "ErrorLog",
+      "description": "Client runtime error monitoring entry readable only by owner admin.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "feature": { "type": "string" },
+        "code": { "type": "string" },
+        "message": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "feature", "code", "message", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profiles isolated per user; owner admin can list and manage plans/status."
+    },
+    "/users/{userId}/conversations/{convId}": {
+      "schema": { "$ref": "#/entities/Conversation" },
+      "description": "Conversation threads owned by userId."
+    },
+    "/users/{userId}/conversations/{convId}/messages/{msgId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Individual messages within a user's conversation."
+    },
+    "/users/{userId}/images/{imageId}": {
+      "schema": { "$ref": "#/entities/GeneratedImageRecord" },
+      "description": "Generated and edited image records owned by userId."
+    },
+    "/users/{userId}/documents/{docId}": {
+      "schema": { "$ref": "#/entities/UploadedDocumentRecord" },
+      "description": "Uploaded document analysis records owned by userId."
+    },
+    "/users/{userId}/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/BuilderProject" },
+      "description": "AI App Builder projects owned by userId."
+    },
+    "/users/{userId}/projects/{projectId}/files/{fileId}": {
+      "schema": { "$ref": "#/entities/BuilderFile" },
+      "description": "Source files belonging to a BuilderProject owned by userId."
+    },
+    "/users/{userId}/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/UserSettings" },
+      "description": "User settings documents owned by userId."
+    },
+    "/users/{userId}/subscriptions/{subId}": {
+      "schema": { "$ref": "#/entities/Subscription" },
+      "description": "User subscription records readable by owner user and writable by owner admin."
+    },
+    "/users/{userId}/usage/{dateKey}": {
+      "schema": { "$ref": "#/entities/UsageRecord" },
+      "description": "Daily usage tracking documents owned by userId."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Authorized admin role registry managed exclusively by bootstrapped owner."
+    },
+    "/config/{configId}": {
+      "schema": { "$ref": "#/entities/AppConfig" },
+      "description": "Global application configuration readable by signed-in users, writable only by owner admin."
+    },
+    "/errorLogs/{logId}": {
+      "schema": { "$ref": "#/entities/ErrorLog" },
+      "description": "Runtime error telemetry creatable by signed-in users for themselves, readable/deletable only by owner admin."
+    }
+  }
+}
